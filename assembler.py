@@ -18,14 +18,14 @@ I_TYPE = ("ADDI", "ORI", "ANDI", "XORI")
 MEM = ("LD", "ST")
 
 
-def reg(tok):
+def reg(tok: str):
     # "R0".."R15" -> 0..15
     if tok[:1] != "R" or not tok[1:].isdigit() or int(tok[1:]) > 15:
         raise ValueError(f"invalid register '{tok}'")
     return int(tok[1:])
 
 
-def num(tok):
+def num(tok: str):
     # decimal integer (negative allowed)
     try:
         return int(tok)
@@ -33,8 +33,8 @@ def num(tok):
         raise ValueError(f"invalid number '{tok}'")
 
 
-def signed(tok, bits):
-    # check range and convert to two's complement with given bit width
+def signed(tok: str, bits: int):
+    # check range and convert to two's complement with given bit-width
     v = num(tok)
     lo, hi = -(1 << (bits - 1)), (1 << (bits - 1)) - 1
     if not lo <= v <= hi:
@@ -42,7 +42,7 @@ def signed(tok, bits):
     return v & ((1 << bits) - 1)
 
 
-def unsigned(tok, bits):
+def unsigned(tok: str, bits: int):
     # check range for unsigned value (address)
     v = num(tok)
     if not 0 <= v < (1 << bits):
@@ -50,7 +50,7 @@ def unsigned(tok, bits):
     return v
 
 
-def assemble(line):
+def assemble(line: str):
     # split mnemonic and operands: "ADD R5, R0, R2" -> "ADD", ["R5","R0","R2"]
     parts = line.split(None, 1)
     mn = parts[0].upper()
